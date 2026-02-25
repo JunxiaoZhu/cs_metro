@@ -1,0 +1,39 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/test?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai
+    username: root
+    password: junxiao112
+    #redis:
+    #host: localhost
+    #port: 6379
+    #password:  # 如果有密码，请设置
+    #database: 0
+      #lettuce:
+      #pool:
+      #max-active: 8
+      #max-idle: 8
+      #min-idle: 0
+      #max-wait: -1ms
+    
+mybatis-plus:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.scaffold.springbootscaffold.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+#websocket:
+  #enabled: true  # 是否启用websocket
+  #endpoint: /websocket  # websocket连接端点
+  #allowed-origins: "*"  # 允许的源，生产环境建议配置具体的域名
+

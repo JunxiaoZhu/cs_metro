@@ -1,0 +1,45 @@
+编程测试业务场景：部门A，旗下有1000+个多级各类子部门，
+成树状。各部门包含id，名称、坐标、所在省市区、介绍、图片
+（至少1张，可多张）信息。
+1.请根据业务场景，设计表结构并创建表；
+create table department
+(
+    id                 bigint auto_increment comment '部门ID'
+        primary key,
+    name               varchar(255) not null comment '部门名称',
+    parent_id          bigint       null comment '父部门ID',
+    coordinates        varchar(255) null comment '坐标',
+    province_city_area varchar(255) null comment '所在省市区',
+    introduction       text         null comment '介绍',
+    image_urls         text         null comment '图片URL（JSON格式）'
+)
+    comment '部门表';
+
+create index idx_parent_id
+    on department (parent_id);
+
+sql语句我已经执行完了，你在 com/scaffold/springbootscaffold 文件夹下继续开发，按照原来的模块划分
+不要导入新的pom，用已有的框架开发,在mapper，entity ，servie ，controller，SpringbootScaffoldApplicationTests中开发
+
+2.请使用java语言，随机生成1000+个5级以上的树状结构的数据,并使得生成的部门节点数量尽量均匀，并存储到设计的表中。名称可以按照规律写入。
+
+3,加入 添加部门接口，添加当前部门的子部门  ，删除部门接口
+
+3.请使用springboot制作接口，参数id，从数据库中读取并返
+回给前端树状json数据，含该id部门及其下属部门的所有信息；
+如果id为空，则返回全部部门。样例：
+{
+“
+“
+... ..
+“Children”:[
+“Id”:”888”,
+“Name”:”1子部”
+... ... ...
+“Children”:[
+“Id”:”777”,
+“Name”:”1-1子部”
+... ... ...
+}
+]
+}
