@@ -12,7 +12,7 @@ import java.io.Serializable;
  * @author makejava
  * @since 2025-05-15 10:43:14
  */
-//@Data
+@Data
 public class Customer implements Serializable {
     private static final long serialVersionUID = 412577882702656368L;
 

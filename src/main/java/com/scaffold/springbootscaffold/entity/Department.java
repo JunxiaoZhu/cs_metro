@@ -8,7 +8,7 @@ import lombok.Data;
 import java.util.ArrayList;
 import java.util.List;
 
-//@Data
+@Data
 //@TableName("department")
 public class Department {
     //@TableId(type = IdType.AUTO)
